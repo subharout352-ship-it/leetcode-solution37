@@ -1,0 +1,22 @@
+class Solution(object):
+    def findLongestWord(self, s, dictionary):
+        """
+        :type s: str
+        :type dictionary: List[str]
+        :rtype: str
+        """
+        def isSubsequence(word):
+            i = 0
+            for ch in s:
+                if i < len(word) and word[i] == ch:
+                    i += 1
+            return i == len(word)
+
+        result = ""
+
+        for word in dictionary:
+            if isSubsequence(word):
+                if len(word) > len(result) or (len(word) == len(result) and word < result):
+                    result = word
+
+        return result
