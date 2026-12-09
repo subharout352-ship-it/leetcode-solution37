@@ -1,0 +1,22 @@
+class Solution(object):
+    def findMaxLength(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+        count = 0
+        max_length = 0
+        hashmap = {0: -1}
+
+        for i, num in enumerate(nums):
+            if num == 1:
+                count += 1
+            else:
+                count -= 1
+
+            if count in hashmap:
+                max_length = max(max_length, i - hashmap[count])
+            else:
+                hashmap[count] = i
+
+        return max_length
