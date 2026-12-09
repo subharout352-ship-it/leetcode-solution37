@@ -1,0 +1,23 @@
+class Solution(object):
+    def findLUSlength(self, strs):
+        """
+        :type strs: List[str]
+        :rtype: int
+        """
+        def isSubsequence(a, b):
+            i = 0
+            for ch in b:
+                if i < len(a) and a[i] == ch:
+                    i += 1
+            return i == len(a)
+
+        for s in sorted(strs, key=len, reverse=True):
+            count = 0
+            for t in strs:
+                if isSubsequence(s, t):
+                    count += 1
+
+            if count == 1:
+                return len(s)
+
+        return -1
